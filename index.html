@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+  <title>PaletteForge — UI Colour Palette Generator</title>
+  <meta
+    name="description"
+    content="Generate structured UI-ready colour palettes from a base colour or mood keyword. Preview them in real UI, export to CSS variables or Tailwind, and save palettes instantly."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-a"></div>
+  <div class="bg-orb orb-b"></div>
+  <div class="bg-orb orb-c"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar glass">
+      <div class="brand">
+        <div class="brand-badge">PF</div>
+        <div>
+          <p class="eyebrow">Builder MVP</p>
+          <h1>PaletteForge</h1>
+          <p class="muted">
+            Structured palettes for UI designers and frontend teams.
+          </p>
+        </div>
+      </div>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Generator</h2>
+          <span class="pill">MVP</span>
+        </div>
+
+        <label class="field">
+          <span>Palette title</span>
+          <input id="paletteName" type="text" placeholder="Fintech Calm v1" />
+        </label>
+
+        <div class="field-group">
+          <label class="field">
+            <span>Base colour</span>
+            <div class="color-row">
+              <input id="baseColor" type="color" value="#4f46e5" />
+              <input id="hexInput" type="text" value="#4f46e5" maxlength="7" />
+            </div>
+          </label>
+
+          <label class="field">
+            <span>Mood / keyword</span>
+            <input
+              id="keywordInput"
+              type="text"
+              placeholder="calm, bold, fintech, playful..."
+            />
+          </label>
+        </div>
+
+        <div class="chip-row" id="presetChips"></div>
+
+        <div class="button-stack">
+          <button id="generateFromColor" class="btn btn-primary">
+            Generate from colour
+          </button>
+          <button id="generateFromKeyword" class="btn btn-secondary">
+            Generate from keyword
+          </button>
+          <button id="shufflePalette" class="btn btn-ghost">
+            Surprise me
+          </button>
+        </div>
+      </section>
+
+      <section class="panel stats-panel">
+        <div class="panel-head">
+          <h2>Palette summary</h2>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-card">
+            <span class="stat-label">Mode</span>
+            <strong id="activeMode">Colour-led</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Mood</span>
+            <strong id="activeMood">calm</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Swatches</span>
+            <strong id="swatchCount">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Export</span>
+            <strong>CSS / TW</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Saved palettes</h2>
+          <button id="savePalette" class="text-action">Save</button>
+        </div>
+        <div id="savedPalettes" class="saved-list"></div>
+      </section>
+    </aside>
+
+    <main class="workspace">
+      <section class="hero glass">
+        <div>
+          <p class="eyebrow">UI-ready systems</p>
+          <h2 id="heroTitle">Calm Interface Palette</h2>
+          <p id="heroDescription" class="hero-copy">
+            Generated from a base colour and optimized for product UI, dashboards,
+            landing pages, and design systems.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="copyCurrentExport">Copy export</button>
+          <button class="btn btn-secondary" id="downloadJson">Download JSON</button>
+        </div>
+      </section>
+
+      <section class="palette-board glass">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Structured system</p>
+            <h3>Palette output</h3>
+          </div>
+          <div class="legend">
+            <span><i class="dot primary-dot"></i> Primary</span>
+            <span><i class="dot secondary-dot"></i> Secondary</span>
+            <span><i class="dot accent-dot"></i> Accent</span>
+          </div>
+        </div>
+
+        <div id="paletteGrid" class="palette-grid"></div>
+      </section>
+
+      <section class="preview-grid">
+        <div class="preview-card glass">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Context preview</p>
+              <h3>Dashboard UI</h3>
+            </div>
+          </div>
+
+          <div class="ui-preview desktop-preview">
+            <div class="preview-topbar">
+              <div class="preview-brand"></div>
+              <div class="preview-top-actions">
+                <div class="ghost-pill"></div>
+                <div class="avatar-dot"></div>
+              </div>
+            </div>
+
+            <div class="preview-layout">
+              <aside class="preview-sidebar">
+                <div class="nav-item active"></div>
+                <div class="nav-item"></div>
+                <div class="nav-item"></div>
+                <div class="nav-item"></div>
+              </aside>
+
+              <div class="preview-main">
+                <div class="metric-row">
+                  <div class="metric-card">
+                    <span>Revenue</span>
+                    <strong>£48.2k</strong>
+                  </div>
+                  <div class="metric-card accent">
+                    <span>Conversion</span>
+                    <strong>6.8%</strong>
+                  </div>
+                  <div class="metric-card neutral">
+                    <span>Churn</span>
+                    <strong>1.2%</strong>
+                  </div>
+                </div>
+
+                <div class="content-grid">
+                  <div class="chart-card">
+                    <div class="chart-header">
+                      <span>Traffic growth</span>
+                      <button class="mini-btn">Export</button>
+                    </div>
+                    <div class="bars">
+                      <span style="height: 36%"></span>
+                      <span style="height: 62%"></span>
+                      <span style="height: 55%"></span>
+                      <span style="height: 84%"></span>
+                      <span style="height: 72%"></span>
+                      <span style="height: 92%"></span>
+                    </div>
+                  </div>
+
+                  <div class="form-card">
+                    <h4>Launch campaign</h4>
+                    <input placeholder="Campaign name" />
+                    <input placeholder="Audience segment" />
+                    <div class="button-row">
+                      <button class="preview-btn primary">Publish</button>
+                      <button class="preview-btn secondary">Draft</button>
+                    </div>
+                    <div class="alert success">Ready to ship</div>
+                    <div class="alert warning">Check CTA contrast</div>
+                    <div class="alert error">Missing error state</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="preview-card glass">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Context preview</p>
+              <h3>Marketing card + mobile</h3>
+            </div>
+          </div>
+
+          <div class="dual-preview">
+            <div class="marketing-preview">
+              <p class="marketing-badge">New palette</p>
+              <h4>Ship a visual system that feels intentional.</h4>
+              <p>
+                Harmonized primary, secondary, accent, neutral, and semantic colours
+                with exports your product team can use instantly.
+              </p>
+              <div class="button-row">
+                <button class="preview-btn primary">Start designing</button>
+                <button class="preview-btn secondary">View tokens</button>
+              </div>
+            </div>
+
+            <div class="mobile-preview">
+              <div class="mobile-notch"></div>
+              <div class="mobile-screen">
+                <div class="mobile-header"></div>
+                <div class="mobile-balance-card">
+                  <span>Available balance</span>
+                  <strong>£12,480</strong>
+                </div>
+                <div class="mobile-list">
+                  <div class="mobile-item"></div>
+                  <div class="mobile-item"></div>
+                  <div class="mobile-item"></div>
+                </div>
+                <button class="mobile-cta">Continue</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="export-panel glass">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Designer handoff</p>
+            <h3>Export</h3>
+          </div>
+          <div class="tab-row">
+            <button class="tab active" data-export="css">CSS variables</button>
+            <button class="tab" data-export="hex">HEX list</button>
+            <button class="tab" data-export="tailwind">Tailwind config</button>
+          </div>
+        </div>
+
+        <pre id="exportOutput" class="export-output"></pre>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
