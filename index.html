@@ -6,10 +6,10 @@
     name="viewport"
     content="width=device-width, initial-scale=1.0"
   />
-  <title>PaletteForge — UI Colour Palette Generator</title>
+  <title>PaletteForge v2 — UI Colour Palette Generator</title>
   <meta
     name="description"
-    content="Generate structured UI-ready colour palettes from a base colour or mood keyword. Preview them in real UI, export to CSS variables or Tailwind, and save palettes instantly."
+    content="Generate structured UI colour systems from a base colour, mood, image, or website URL. Preview in light and dark UI, check contrast, export tokens, and save palettes."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,45 +29,44 @@
       <div class="brand">
         <div class="brand-badge">PF</div>
         <div>
-          <p class="eyebrow">Builder MVP</p>
-          <h1>PaletteForge</h1>
+          <p class="eyebrow">PaletteForge v2</p>
+          <h1>Colour Palette Generator</h1>
           <p class="muted">
-            Structured palettes for UI designers and frontend teams.
+            UI-ready palette systems with exports, previews, accessibility checks,
+            and local/cloud saving.
           </p>
         </div>
       </div>
 
       <section class="panel">
         <div class="panel-head">
-          <h2>Generator</h2>
-          <span class="pill">MVP</span>
+          <h2>Generate</h2>
+          <span class="pill">Core</span>
         </div>
 
         <label class="field">
           <span>Palette title</span>
-          <input id="paletteName" type="text" placeholder="Fintech Calm v1" />
+          <input id="paletteName" type="text" placeholder="Fintech Calm v2" />
         </label>
 
-        <div class="field-group">
-          <label class="field">
-            <span>Base colour</span>
-            <div class="color-row">
-              <input id="baseColor" type="color" value="#4f46e5" />
-              <input id="hexInput" type="text" value="#4f46e5" maxlength="7" />
-            </div>
-          </label>
+        <label class="field">
+          <span>Base colour</span>
+          <div class="color-row">
+            <input id="baseColor" type="color" value="#4f46e5" />
+            <input id="hexInput" type="text" value="#4f46e5" maxlength="7" />
+          </div>
+        </label>
 
-          <label class="field">
-            <span>Mood / keyword</span>
-            <input
-              id="keywordInput"
-              type="text"
-              placeholder="calm, bold, fintech, playful..."
-            />
-          </label>
-        </div>
+        <label class="field">
+          <span>Mood / keyword</span>
+          <input
+            id="keywordInput"
+            type="text"
+            placeholder="calm, fintech, bold, luxury..."
+          />
+        </label>
 
-        <div class="chip-row" id="presetChips"></div>
+        <div id="presetChips" class="chip-row"></div>
 
         <div class="button-stack">
           <button id="generateFromColor" class="btn btn-primary">
@@ -82,9 +81,36 @@
         </div>
       </section>
 
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Extract</h2>
+          <span class="pill">v2</span>
+        </div>
+
+        <label class="field">
+          <span>Upload image</span>
+          <input id="imageInput" type="file" accept="image/*" />
+        </label>
+
+        <button id="extractFromImage" class="btn btn-secondary">
+          Extract palette from image
+        </button>
+
+        <label class="field top-gap">
+          <span>Website URL</span>
+          <input id="urlInput" type="text" placeholder="https://example.com" />
+        </label>
+
+        <button id="extractFromUrl" class="btn btn-secondary">
+          Extract from website URL
+        </button>
+
+        <div id="extractedColors" class="mini-swatch-row"></div>
+      </section>
+
       <section class="panel stats-panel">
         <div class="panel-head">
-          <h2>Palette summary</h2>
+          <h2>Summary</h2>
         </div>
         <div class="stat-grid">
           <div class="stat-card">
@@ -96,20 +122,56 @@
             <strong id="activeMood">calm</strong>
           </div>
           <div class="stat-card">
-            <span class="stat-label">Swatches</span>
-            <strong id="swatchCount">0</strong>
+            <span class="stat-label">Source</span>
+            <strong id="activeSource">manual</strong>
           </div>
           <div class="stat-card">
-            <span class="stat-label">Export</span>
-            <strong>CSS / TW</strong>
+            <span class="stat-label">Saved</span>
+            <strong id="saveModeBadge">local</strong>
           </div>
         </div>
       </section>
 
       <section class="panel">
         <div class="panel-head">
+          <h2>Accessibility</h2>
+          <span id="contrastBadge" class="pill neutral-pill">Checking</span>
+        </div>
+        <div id="contrastSummary" class="contrast-list"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Account</h2>
+          <span id="accountMode" class="pill neutral-pill">Local mode</span>
+        </div>
+
+        <div class="account-status" id="authStatus">
+          Supabase not configured. App runs fully in local mode.
+        </div>
+
+        <label class="field">
+          <span>Email</span>
+          <input id="authEmail" type="text" placeholder="you@example.com" />
+        </label>
+
+        <label class="field">
+          <span>Password</span>
+          <input id="authPassword" type="password" placeholder="••••••••" />
+        </label>
+
+        <div class="button-stack">
+          <button id="signUpBtn" class="btn btn-secondary">Sign up</button>
+          <button id="loginBtn" class="btn btn-secondary">Log in</button>
+          <button id="logoutBtn" class="btn btn-ghost">Log out</button>
+          <button id="syncCloudBtn" class="btn btn-ghost">Sync cloud palettes</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
           <h2>Saved palettes</h2>
-          <button id="savePalette" class="text-action">Save</button>
+          <button id="savePalette" class="text-action">Save current</button>
         </div>
         <div id="savedPalettes" class="saved-list"></div>
       </section>
@@ -118,16 +180,17 @@
     <main class="workspace">
       <section class="hero glass">
         <div>
-          <p class="eyebrow">UI-ready systems</p>
+          <p class="eyebrow">Designer-first output</p>
           <h2 id="heroTitle">Calm Interface Palette</h2>
           <p id="heroDescription" class="hero-copy">
-            Generated from a base colour and optimized for product UI, dashboards,
-            landing pages, and design systems.
+            Generated for modern product UI with light/dark themes,
+            semantic tokens, and export-ready scales.
           </p>
         </div>
+
         <div class="hero-actions">
-          <button class="btn btn-primary" id="copyCurrentExport">Copy export</button>
-          <button class="btn btn-secondary" id="downloadJson">Download JSON</button>
+          <button id="copyCurrentExport" class="btn btn-primary">Copy export</button>
+          <button id="downloadJson" class="btn btn-secondary">Download JSON</button>
         </div>
       </section>
 
@@ -135,15 +198,16 @@
         <div class="section-head">
           <div>
             <p class="eyebrow">Structured system</p>
-            <h3>Palette output</h3>
+            <h3>Palette scales</h3>
           </div>
-          <div class="legend">
-            <span><i class="dot primary-dot"></i> Primary</span>
-            <span><i class="dot secondary-dot"></i> Secondary</span>
-            <span><i class="dot accent-dot"></i> Accent</span>
+
+          <div class="theme-toggle">
+            <button class="theme-btn active" data-theme-view="light">Light tokens</button>
+            <button class="theme-btn" data-theme-view="dark">Dark tokens</button>
           </div>
         </div>
 
+        <div id="tokenPreviewCards" class="token-preview-cards"></div>
         <div id="paletteGrid" class="palette-grid"></div>
       </section>
 
@@ -152,11 +216,11 @@
           <div class="section-head">
             <div>
               <p class="eyebrow">Context preview</p>
-              <h3>Dashboard UI</h3>
+              <h3>Light dashboard</h3>
             </div>
           </div>
 
-          <div class="ui-preview desktop-preview">
+          <div class="ui-preview light-ui">
             <div class="preview-topbar">
               <div class="preview-brand"></div>
               <div class="preview-top-actions">
@@ -223,21 +287,22 @@
           </div>
         </div>
 
+
         <div class="preview-card glass">
           <div class="section-head">
             <div>
               <p class="eyebrow">Context preview</p>
-              <h3>Marketing card + mobile</h3>
+              <h3>Dark mobile + card</h3>
             </div>
           </div>
 
           <div class="dual-preview">
-            <div class="marketing-preview">
-              <p class="marketing-badge">New palette</p>
-              <h4>Ship a visual system that feels intentional.</h4>
+            <div class="marketing-preview dark-marketing">
+              <p class="marketing-badge">Dark theme</p>
+              <h4>Ship a system that already works in dark mode.</h4>
               <p>
-                Harmonized primary, secondary, accent, neutral, and semantic colours
-                with exports your product team can use instantly.
+                Balanced contrast, semantic status colours, and reusable tokens
+                for app UI, dashboards, and design systems.
               </p>
               <div class="button-row">
                 <button class="preview-btn primary">Start designing</button>
@@ -245,8 +310,7 @@
               </div>
             </div>
 
-            <div class="mobile-preview">
-              <div class="mobile-notch"></div>
+            <div class="mobile-preview dark-phone">
               <div class="mobile-screen">
                 <div class="mobile-header"></div>
                 <div class="mobile-balance-card">
@@ -268,13 +332,15 @@
       <section class="export-panel glass">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Designer handoff</p>
+            <p class="eyebrow">Developer handoff</p>
             <h3>Export</h3>
           </div>
+
           <div class="tab-row">
-            <button class="tab active" data-export="css">CSS variables</button>
-            <button class="tab" data-export="hex">HEX list</button>
-            <button class="tab" data-export="tailwind">Tailwind config</button>
+            <button class="tab active" data-export="css-light">CSS light</button>
+            <button class="tab" data-export="css-both">CSS light + dark</button>
+            <button class="tab" data-export="tailwind">Tailwind</button>
+            <button class="tab" data-export="json">JSON</button>
           </div>
         </div>
 
@@ -283,8 +349,9 @@
     </main>
   </div>
 
+  <canvas id="sampleCanvas" hidden></canvas>
   <div id="toast" class="toast"></div>
 
-  <script src="app.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>
